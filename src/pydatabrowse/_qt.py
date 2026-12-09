@@ -1,0 +1,140 @@
+"""Lazy PySide6 module loader and Qt application helpers with host-delegation seam."""
+
+from __future__ import annotations
+
+import os
+import sys
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from typing import Any
+
+from . import errors as _errors
+
+__all__ = [
+    "OPEN",
+    "application",
+    "busy",
+    "closed",
+    "has_display",
+    "opened",
+    "process_events",
+    "qt_modules",
+    "run",
+    "single_shot",
+    "standard_icon",
+    "use_qt_backend",
+]
+
+OPEN: list[Any] = []
+_HOST_QT_MODULES: Any = None
+_HOST_QT_HELPER: Any = None
+
+
+def use_qt_backend(qt_modules_fn: Any = None, qt_helper: Any = None) -> None:
+    """Delegate Qt loading and window lifecycle helpers to a host package (e.g. ``xrdroot``)."""
+    global _HOST_QT_MODULES, _HOST_QT_HELPER
+    if qt_modules_fn is not None:
+        _HOST_QT_MODULES = qt_modules_fn
+    if qt_helper is not None:
+        _HOST_QT_HELPER = qt_helper
+
+
+def qt_modules() -> Any:
+    """Return ``(QtCore, QtGui, QtWidgets)`` from PySide6, or refuse with install instructions."""
+    if _HOST_QT_MODULES is not None:
+        return _HOST_QT_MODULES()
+    try:
+        from PySide6 import QtCore, QtGui, QtWidgets
+    except ImportError:
+        raise _errors.unsupported_error(
+            "pydatabrowse desktop windows need PySide6: pip install 'pydatabrowse[qt]'."
+        ) from None
+    return QtCore, QtGui, QtWidgets
+
+
+def has_display() -> bool:
+    if _HOST_QT_HELPER is not None:
+        return bool(_HOST_QT_HELPER.has_display())
+    if os.environ.get("QT_QPA_PLATFORM"):
+        return True
+    if sys.platform in ("darwin", "win32"):
+        return True
+    return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+
+
+def application() -> Any:
+    if _HOST_QT_HELPER is not None:
+        return _HOST_QT_HELPER.application()
+    widgets = qt_modules()[2]
+    return widgets.QApplication.instance() or widgets.QApplication(sys.argv[:1])
+
+
+def process_events() -> bool:
+    if _HOST_QT_HELPER is not None:
+        return bool(_HOST_QT_HELPER.process_events())
+    widgets = sys.modules.get("PySide6.QtWidgets")
+    running = widgets.QApplication.instance() if widgets is not None else None
+    if running is None:
+        return False
+    running.processEvents()
+    return True
+
+
+@contextmanager
+def busy() -> Iterator[None]:
+    if _HOST_QT_HELPER is not None:
+        with _HOST_QT_HELPER.busy():
+            yield
+        return
+    widgets = sys.modules.get("PySide6.QtWidgets")
+    running = widgets.QApplication.instance() if widgets is not None else None
+    if running is None:
+        yield
+        return
+    core = sys.modules["PySide6.QtCore"]
+    running.setOverrideCursor(core.Qt.CursorShape.WaitCursor)
+    try:
+        yield
+    finally:
+        running.restoreOverrideCursor()
+
+
+def opened(window: Any) -> None:
+    if _HOST_QT_HELPER is not None:
+        _HOST_QT_HELPER.opened(window)
+        return
+    if window not in OPEN:
+        OPEN.append(window)
+
+
+def closed(window: Any) -> None:
+    if _HOST_QT_HELPER is not None:
+        _HOST_QT_HELPER.closed(window)
+        return
+    if window in OPEN:
+        OPEN.remove(window)
+
+
+def single_shot(ms: int, fn: Callable[[], Any]) -> None:
+    if _HOST_QT_HELPER is not None:
+        _HOST_QT_HELPER.single_shot(ms, fn)
+        return
+    core = qt_modules()[0]
+    core.QTimer.singleShot(int(ms), fn)
+
+
+def standard_icon(name: str) -> Any:
+    if _HOST_QT_HELPER is not None:
+        return _HOST_QT_HELPER.standard_icon(name)
+    widgets = qt_modules()[2]
+    app = application()
+    enum = getattr(widgets.QStyle.StandardPixmap, name, None)
+    return app.style().standardIcon(enum) if enum is not None else None
+
+
+def run() -> int:
+    if _HOST_QT_HELPER is not None:
+        return int(_HOST_QT_HELPER.run())
+    if not OPEN:
+        return 0
+    return int(application().exec())
