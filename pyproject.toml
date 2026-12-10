@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pydatabrowse"
-version = "1.0.1"
+version = "1.0.2"
 description = "Pure-Python scientific data workbench and interactive 1-D/2-D/3-D Qt plotting toolkit"
 readme = "README.md"
 license = {text = "LGPL-3.0-or-later"}
@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.22",
     "pyformula @ git+https://github.com/rob-c/pyformula@v1.0.0",
-    "pyhist @ git+https://github.com/rob-c/pyhist@v1.0.0",
+    "pyhist @ git+https://github.com/rob-c/pyhist@v1.0.1",
     "pyinterp @ git+https://github.com/rob-c/pyinterp@v1.0.0",
     "pymaths @ git+https://github.com/rob-c/pymaths@v1.0.0",
     "pyminuit2 @ git+https://github.com/rob-c/pyminuit2@v1.1.0",
