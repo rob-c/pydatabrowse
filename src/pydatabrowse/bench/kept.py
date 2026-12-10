@@ -38,15 +38,16 @@ from dataclasses import dataclass
 from typing import Any, TypeVar, cast
 
 import numpy as np
-from pyformula.jagged import Jagged
 from pyformula.ops import truth
 from pyhist.booking import histogram_members, profile_members
 from pyhist.hist import Histogram
 
 from pydatabrowse import errors as _errors
 from pydatabrowse.hooks import backend as _backend
+from pydatabrowse.hooks import is_jagged as _is_jagged
+from pydatabrowse.hooks import make_jagged as _make_jagged
 
-from ._format import count
+from .formatting import count
 
 __all__ = [
     "BUDGET",
@@ -139,7 +140,7 @@ class Column:
         for a number the file wrote in four; where an answer needs doubles, the sum over them is
         taken in doubles rather than the values being kept as ones.
         """
-        if isinstance(values, Jagged):
+        if _is_jagged(values):
             offsets = np.asarray(values.offsets, dtype=np.int64)
             return cls(_stored(values.content), offsets - offsets[0], int(rows))
         return cls(_stored(values), None, int(rows))
@@ -168,7 +169,7 @@ class Column:
 
     def shaped(self) -> Any:
         """The values as the formula machinery reads them from the tree: rows, or one per entry."""
-        return self.content if self.offsets is None else Jagged(self.content, self.offsets)
+        return self.content if self.offsets is None else _make_jagged(self.content, self.offsets)
 
     def take(self, passing: Any) -> np.ndarray[Any, Any]:
         """The values of the entries ``passing`` keeps, which is what a picture is binned from.
@@ -210,7 +211,7 @@ class Column:
         if self.offsets is None:
             return self.content[low:high]
         start, stop = int(self.offsets[low]), int(self.offsets[high])
-        return Jagged(self.content[start:stop], self.offsets[low : high + 1] - start)
+        return _make_jagged(self.content[start:stop], self.offsets[low : high + 1] - start)
 
     def count(self, passing: Any = None) -> int:
         """How many fills these values make: one per entry, or one per element of a collection.
@@ -455,7 +456,7 @@ class Slices:
         keeps, weighs = _kept_by(valid, values)
         self._weighs = self._weighs or weighs
         self._count += int(np.count_nonzero(keeps))
-        if isinstance(values, Jagged):
+        if _is_jagged(values):
             # A selection over a collection keeps fills and not entries, so its answer is no mask
             # of the entries - but which *entries* it keeps at all is still a thing a page needs,
             # and it is asked for only by the caller that pages rather than counts.
@@ -849,7 +850,7 @@ def _flat(values: Any) -> np.ndarray[Any, Any]:
     A picture under a selection over a collection is filled element by element, which is why the
     offsets a column of a collection is kept with are not wanted here: the fills are the content.
     """
-    return np.asarray(values.content if isinstance(values, Jagged) else values)
+    return np.asarray(values.content if _is_jagged(values) else values)
 
 
 def _allocated(array: np.ndarray[Any, Any]) -> int:
@@ -891,8 +892,8 @@ def _kept_by(valid: Any, values: Any) -> tuple[np.ndarray[Any, Any], bool]:
     is true of and not the entries they belong to: the content of the collection is what is
     counted, exactly as ``Draw`` counts the fills it makes.
     """
-    inside = valid.content if isinstance(valid, Jagged) else valid
-    numbers = values.content if isinstance(values, Jagged) else values
+    inside = valid.content if _is_jagged(valid) else valid
+    numbers = values.content if _is_jagged(values) else values
     read = np.asarray(numbers)
     passing = np.asarray(inside, dtype=bool) & truth(read)
     return passing, not bool(np.all((read == 0) | (read == 1)))
@@ -1249,7 +1250,7 @@ class Sweeping:
                 "it, and a weight of two is not a fill of weight one · draw the picture under a "
                 "selection that answers nought or one"
             )
-        runs = None if not isinstance(values, Jagged) else np.diff(np.asarray(values.offsets))
+        runs = None if not _is_jagged(values) else np.diff(np.asarray(values.offsets))
         return keeps, runs
 
     def _read(self, low: int, high: int) -> dict[str, Any]:

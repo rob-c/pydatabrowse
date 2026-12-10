@@ -32,7 +32,7 @@ from typing import Any
 
 import numpy as np
 
-from ._values import read
+from .values import read
 
 __all__ = ["CELLS", "KEEP", "Columns", "Grid", "Kept", "in_ranges"]
 

@@ -11,7 +11,7 @@ from __future__ import annotations
 import pathlib
 from typing import Any
 
-from pydatabrowse._qt import qt_modules
+from pydatabrowse.qtbridge import qt_modules
 
 __all__ = ["HAVE_NONE", "RECENT_HEADING", "STEPS", "TITLE", "Welcome"]
 

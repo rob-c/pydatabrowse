@@ -16,8 +16,8 @@ from typing import Any
 
 import numpy as np
 
-from ._format import cell, count, number
 from .axes import tick_step
+from .formatting import cell, count, number
 
 __all__ = [
     "SAMPLE_SEED",

@@ -18,11 +18,11 @@ import pathlib
 from collections.abc import Iterable, Sequence
 from typing import Any, ClassVar
 
-from pydatabrowse import _qt as qtapp
-from pydatabrowse._qt import qt_modules
-from pydatabrowse.bench import _demo
+from pydatabrowse import qtbridge as qtapp
+from pydatabrowse.bench import demo as _demo
 from pydatabrowse.bench.workbench import Topic, Workbench
 from pydatabrowse.hooks import numeric
+from pydatabrowse.qtbridge import qt_modules
 
 from .branches import NARROW as BRANCHES_NARROW
 from .branches import Branches

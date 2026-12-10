@@ -20,7 +20,7 @@ from collections.abc import Callable, Sequence
 
 from pydatabrowse.session import MarkedRegion
 
-from ._format import cut_text
+from .formatting import cut_text
 
 __all__ = [
     "Cut",

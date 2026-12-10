@@ -10,6 +10,7 @@ from pyformula import compile_formula as _pf_compile_formula
 from pyformula import evaluate_together as _pf_evaluate_together
 from pyformula.functions import FUNCTIONS as _PF_FUNCTIONS
 from pyformula.functions import Function as _PF_Function
+from pyformula.jagged import Jagged as _PF_Jagged
 from pyformula.names import Names as _PF_Names
 
 from . import errors as _errors
@@ -18,6 +19,8 @@ __all__ = [
     "MAX_PANELS",
     "backend",
     "child_bootstrap",
+    "is_jagged",
+    "make_jagged",
     "numeric",
     "parse_url",
     "use_backend",
@@ -105,6 +108,7 @@ _DEFAULTS: dict[str, Any] = {
     "axes_for": _missing_callable("axes_for"),
     "is_integer": lambda *_a, **_kw: False,
     "plan": _missing_callable("plan"),
+    "Jagged": _PF_Jagged,
 }
 
 _BACKEND: dict[str, Any] = dict(_DEFAULTS)
@@ -130,3 +134,14 @@ def use_child_bootstrap(module_name: str) -> None:
 def child_bootstrap() -> str:
     """Return the registered worker-process bootstrap module name, if any."""
     return _BOOTSTRAP_MODULE
+
+
+def is_jagged(value: Any) -> bool:
+    """Whether ``value`` is a jagged array from ``pyformula`` or the host backend."""
+    host = _BACKEND["Jagged"]
+    return isinstance(value, (_PF_Jagged, host))
+
+
+def make_jagged(content: Any, offsets: Any) -> Any:
+    """Construct a jagged array using the registered host ``Jagged`` class."""
+    return _BACKEND["Jagged"](content, offsets)

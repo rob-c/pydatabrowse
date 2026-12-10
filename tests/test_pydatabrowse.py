@@ -114,12 +114,12 @@ def test_hooks_and_error_seams_work_cleanly() -> None:
 def test_qt_plot_widget_paints_1d_2d_and_3d_surfaces_and_clouds() -> None:
     PySide6 = pytest.importorskip("PySide6")
     assert PySide6 is not None
-    from pydatabrowse import _qt
+    from pydatabrowse import qtbridge
     from pydatabrowse.qt.plot import PlotWidget
     from pydatabrowse.qt.plot3d import _heights, coarsened
     from pydatabrowse.qt.plotparts import Look
 
-    _qt.application()
+    qtbridge.application()
     widget = PlotWidget()
     widget.resize(360, 260)
 

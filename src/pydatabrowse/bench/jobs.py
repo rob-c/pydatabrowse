@@ -46,8 +46,8 @@ from typing import Any, Generic, Protocol, TypeVar, cast
 
 from pydatabrowse import errors as _errors
 
-from ._reading import Reading
 from .plotdata import PlotData
+from .reading import Reading
 
 __all__ = [
     "NOTHING",

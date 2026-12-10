@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydatabrowse._qt import qt_modules
 from pydatabrowse.bench.charts import charts_for
 from pydatabrowse.bench.workbench import Workbench
+from pydatabrowse.qtbridge import qt_modules
 
 from .plot import thumbnail
 

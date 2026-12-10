@@ -19,9 +19,9 @@ from __future__ import annotations
 import re
 from typing import Any, ClassVar
 
-from pydatabrowse import _qt as qtapp
-from pydatabrowse._qt import qt_modules
+from pydatabrowse import qtbridge as qtapp
 from pydatabrowse.bench.workbench import RowsPage, Workbench
+from pydatabrowse.qtbridge import qt_modules
 
 __all__ = ["DRAWER_HEIGHT", "Drawer", "MacroHighlighter", "PAGE", "RowsModel", "TABS", "UNSEEN"]
 

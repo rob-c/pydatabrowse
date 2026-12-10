@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pydatabrowse"
-version = "1.0.0"
+version = "1.0.1"
 description = "Pure-Python scientific data workbench and interactive 1-D/2-D/3-D Qt plotting toolkit"
 readme = "README.md"
 license = {text = "LGPL-3.0-or-later"}

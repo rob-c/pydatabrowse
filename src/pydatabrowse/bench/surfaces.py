@@ -43,9 +43,11 @@ from pyminuit2.cost import guesses
 from pydatabrowse.hooks import backend as _backend
 from pydatabrowse.session import MarkedShape
 
-from . import _fits, _format, functions
-from ._shapes import inside
+from . import fits as _fits
+from . import formatting as _format
+from . import functions
 from .plotdata import Bars, Cells, Curve, Surface
+from .shapes import inside
 
 __all__ = [
     "BUDGET",

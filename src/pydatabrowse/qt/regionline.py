@@ -34,11 +34,12 @@ from typing import Any
 
 import numpy as np
 
-from pydatabrowse import _qt as qtapp
-from pydatabrowse._qt import qt_modules
-from pydatabrowse.bench import _regions, _shapes
+from pydatabrowse import qtbridge as qtapp
+from pydatabrowse.bench import regions as _regions
+from pydatabrowse.bench import shapes as _shapes
 from pydatabrowse.bench.plotdata import Band, Shape
 from pydatabrowse.bench.workbench import Marks, Workbench
+from pydatabrowse.qtbridge import qt_modules
 from pydatabrowse.session import MarkedRegion, MarkedShape
 
 __all__ = ["CUT_HINT", "OFFERS", "POLYGON_HINT", "SCALES", "RegionLine", "follow", "follow_shapes",

@@ -28,8 +28,8 @@ import numpy as np
 from pydatabrowse.hooks import backend as _backend
 from pydatabrowse.session import MarkedRegion, MarkedShape
 
-from ._columns import Grid, Kept, in_ranges
-from ._format import cut_text, trimmed
+from .columns import Grid, Kept, in_ranges
+from .formatting import cut_text, trimmed
 from .plotdata import Band, Bars, BarsStyle, Shape, ShapeKind
 
 __all__ = [
@@ -79,6 +79,12 @@ KINDS = (RECTANGLE, ELLIPSE, POLYGON)
 #: other by the tests and by the macro this window exports: one rule, written twice, never once
 #: for the window and once for ROOT.
 REGION = "xrdroot_region"
+
+
+def __getattr__(name: str) -> Any:
+    if name == "FUNCTIONS":
+        return _backend("FUNCTIONS")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 #: The fewest and the most corners a polygon may be called with: the point's two values, then the
 #: corners two numbers each. The ceiling is past any polygon a person clicks, as the engine's is.

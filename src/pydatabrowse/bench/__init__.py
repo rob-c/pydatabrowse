@@ -10,8 +10,8 @@ answer, the loop a service drives, and the snapshot a window paints from.
 
 from __future__ import annotations
 
-from ._client import Delivery, InlineService, ProcessService, Service
-from ._service import (
+from .client import Delivery, InlineService, ProcessService, Service
+from .service import (
     CANCELLED,
     DONE,
     LANES,
@@ -27,7 +27,7 @@ from ._service import (
     Request,
     Verb,
 )
-from ._snapshot import FileRow, Snapshot, Toggles, carried
+from .snapshot import FileRow, Snapshot, Toggles, carried
 
 __all__ = [
     "CANCELLED", "DONE", "LANES", "PROGRESS", "READY", "REFUSED", "VERBS",

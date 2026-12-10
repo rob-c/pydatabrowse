@@ -32,12 +32,12 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
-from pyformula.jagged import Jagged
 
 from pydatabrowse import errors as _errors
+from pydatabrowse.hooks import is_jagged as _is_jagged
 
-from ._format import count
-from ._kept import SLICE, Column, Held
+from .formatting import count
+from .kept import SLICE, Column, Held
 
 __all__ = ["Reading"]
 
@@ -283,7 +283,7 @@ class _Store:
     @classmethod
     def of(cls, values: Any, rows: int, total: int) -> _Store:
         """The buffer ``values`` - the first chunk of the read - says the whole column wants."""
-        if isinstance(values, Jagged):
+        if _is_jagged(values):
             content = np.asarray(values.content)
             share = content.size / rows if rows else 0.0
             #: A collection's values per entry are not known before the first chunk is read, so the

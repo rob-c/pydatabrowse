@@ -44,9 +44,10 @@ import numpy as np
 from pyinterp.spline import CUBIC, QUINTIC, Spline, design_matrix, fit_spline, knot_positions
 from pymaths import prob
 
-from . import _fits, functions
-from ._format import THROUGH, fit_rows, with_error
-from ._picture import curve_of
+from . import fits as _fits
+from . import functions
+from .formatting import THROUGH, fit_rows, with_error
+from .picture import curve_of
 from .plotdata import Curve
 
 __all__ = [

@@ -47,8 +47,8 @@ from pyhist.hist import Histogram
 from pydatabrowse.hooks import backend as _backend
 
 from . import functions
-from ._format import ENTRIES, fit_rows, row_name
-from ._picture import curve_of
+from .formatting import ENTRIES, fit_rows, row_name
+from .picture import curve_of
 from .plotdata import Curve
 
 __all__ = [

@@ -31,14 +31,14 @@ from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
-from pydatabrowse import _qt as qtapp
-from pydatabrowse._qt import qt_modules
+from pydatabrowse import qtbridge as qtapp
 from pydatabrowse.bench import functions
-from pydatabrowse.bench._format import THROUGH
+from pydatabrowse.bench.formatting import THROUGH
 from pydatabrowse.bench.plotdata import PlotData
 from pydatabrowse.bench.theme import PAPER
 from pydatabrowse.bench.workbench import StudyResult, Workbench
 from pydatabrowse.hooks import numeric
+from pydatabrowse.qtbridge import qt_modules
 
 from .plot import PlotWidget, thumbnail
 

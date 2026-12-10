@@ -15,6 +15,7 @@ __all__ = [
     "application",
     "busy",
     "closed",
+    "event_filter",
     "has_display",
     "opened",
     "process_events",
@@ -26,6 +27,7 @@ __all__ = [
 ]
 
 OPEN: list[Any] = []
+_FILTER: list[type] = []
 _HOST_QT_MODULES: Any = None
 _HOST_QT_HELPER: Any = None
 
@@ -138,3 +140,30 @@ def run() -> int:
     if not OPEN:
         return 0
     return int(application().exec())
+
+
+def event_filter(watched: Any, handler: Callable[[Any], bool]) -> Any:
+    """Watch ``watched``'s events with ``handler``, which says whether it took each one."""
+    if _HOST_QT_HELPER is not None:
+        return _HOST_QT_HELPER.event_filter(watched, handler)
+    if not _FILTER:
+        core = qt_modules()[0]
+
+        class Filter(core.QObject):  # type: ignore[misc, name-defined]
+            def __init__(self, parent: Any, callback: Callable[[], Any]) -> None:
+                super().__init__(parent)
+                self._handler = callback
+
+            def eventFilter(self, _watched: Any, event: Any) -> bool:
+                live = self._handler()
+                return bool(live(event)) if live is not None else False
+
+        _FILTER.append(Filter)
+    import weakref
+
+    held: Callable[[], Any] = (
+        weakref.WeakMethod(handler) if hasattr(handler, "__self__") else (lambda: handler)
+    )
+    made = _FILTER[0](watched, held)
+    watched.installEventFilter(made)
+    return made

@@ -16,8 +16,8 @@ from __future__ import annotations
 from string import Template
 from typing import Any
 
-from pydatabrowse._qt import qt_modules
 from pydatabrowse.bench.theme import PAPER
+from pydatabrowse.qtbridge import qt_modules
 
 __all__ = ["FUSION", "QSS", "ROLES", "apply", "palette", "stylesheet", "values"]
 

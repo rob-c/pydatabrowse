@@ -34,7 +34,7 @@ from typing import Any, Protocol, cast
 from pydatabrowse import errors as _errors
 from pydatabrowse.hooks import child_bootstrap
 
-from ._service import (
+from .service import (
     CANCELLED,
     DONE,
     PROGRESS,
@@ -46,7 +46,7 @@ from ._service import (
     Loop,
     Request,
 )
-from ._snapshot import Snapshot, Toggles
+from .snapshot import Snapshot, Toggles
 from .workbench import Workbench
 
 __all__ = ["Delivery", "InlineService", "ProcessService", "Service"]

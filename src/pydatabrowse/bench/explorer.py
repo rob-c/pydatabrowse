@@ -17,7 +17,7 @@ import numpy as np
 from pydatabrowse import errors as _errors
 from pydatabrowse.hooks import backend as _backend
 
-from ._format import sized
+from .formatting import sized
 
 #: What an item is, which decides its icon and what a click on it does. ``more`` is not
 #: something a file holds: it is the last row of a folder too full to list, saying so.
@@ -55,6 +55,11 @@ MORE = "… {count} more - type in the filter to find one"
 #: How far into a file a search for trees looks, and how many keys it visits: a file kept as a
 #: tree of a thousand folders is not worth walking to the end of before the first row is drawn.
 MAX_DEPTH, MAX_KEYS = 8, 5000
+
+
+def open_root(source: Any) -> Any:
+    """Open ``source`` through the registered file backend."""
+    return _backend("open_root")(source)
 
 
 @dataclass(frozen=True)
@@ -184,7 +189,7 @@ class Explorer:
         known = self._paths.get(asked)
         if known is not None:
             return self.item(known)
-        held = _backend("open_root")(asked)
+        held = open_root(asked)
         key = self._key_for(asked)
         self._files[key] = _Open(asked, held)
         self._paths[asked] = key

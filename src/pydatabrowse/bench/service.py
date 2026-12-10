@@ -43,7 +43,7 @@ from typing import Any, Protocol, cast
 from pydatabrowse import errors as _errors
 from pydatabrowse.session import PlotStep
 
-from ._snapshot import Snapshot, Toggles, carried
+from .snapshot import Snapshot, Toggles, carried
 from .workbench import Workbench
 
 __all__ = [

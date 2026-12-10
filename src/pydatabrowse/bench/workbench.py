@@ -34,11 +34,19 @@ from pydatabrowse.session import (
     refuse_to_write_over,
 )
 
-from . import _fits, _kept, _regions, _shapes, _splines, _surfaces, functions
-from ._columns import Columns, Kept
-from ._demo import DEMO_FILE, write_demo
-from ._expressions import axes_of, spelling
-from ._format import (
+from . import fits as _fits
+from . import functions
+from . import kept as _kept
+from . import regions as _regions
+from . import shapes as _shapes
+from . import splines as _splines
+from . import surfaces as _surfaces
+from .charts import SAMPLE, bins_of, charts_for, default_chart
+from .columns import Columns, Kept
+from .demo import DEMO_FILE, write_demo
+from .explorer import MAX_DEPTH, Explorer, Item, Search
+from .expressions import axes_of, spelling
+from .formatting import (
     ENTRIES,
     POOR,
     between,
@@ -50,7 +58,7 @@ from ._format import (
     range_of,
     step_line,
 )
-from ._jobs import (
+from .jobs import (
     PAGE_COLUMNS,
     PENDING,
     Comparing,
@@ -64,8 +72,9 @@ from ._jobs import (
     _Stepped,
     reads_nothing,
 )
-from ._kept import SLICE, Held, Mask, Slices, keepable
-from ._picture import (
+from .kept import SLICE, Held, Mask, Slices, keepable
+from .models import BACKGROUNDS, MODELS
+from .picture import (
     bars_of,
     before_of,
     cells_of,
@@ -77,20 +86,6 @@ from ._picture import (
     side_bands,
     stored_plot,
 )
-from ._reading import Reading
-from ._values import (
-    AXIS_NAMES,
-    SPARKLINE_ENTRIES,
-    occupied,
-    read,
-    robust,
-    sampled,
-    sparkline_counts,
-    stats_rows,
-)
-from .charts import SAMPLE, bins_of, charts_for, default_chart
-from .explorer import MAX_DEPTH, Explorer, Item, Search
-from .models import BACKGROUNDS, MODELS
 from .plotdata import (
     Band,
     Bars,
@@ -102,6 +97,17 @@ from .plotdata import (
     Pulls,
     Shape,
     Surface,
+)
+from .reading import Reading
+from .values import (
+    AXIS_NAMES,
+    SPARKLINE_ENTRIES,
+    occupied,
+    read,
+    robust,
+    sampled,
+    sparkline_counts,
+    stats_rows,
 )
 
 #: What a listener is told changed. A face redraws the panel of that name: the Files tree,

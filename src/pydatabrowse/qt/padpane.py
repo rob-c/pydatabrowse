@@ -43,9 +43,9 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from pydatabrowse import _qt as qtapp
-from pydatabrowse._qt import qt_modules
+from pydatabrowse import qtbridge as qtapp
 from pydatabrowse.bench.workbench import Workbench
+from pydatabrowse.qtbridge import qt_modules
 
 from .branches import BRANCH_MIME
 from .plot import PlotWidget

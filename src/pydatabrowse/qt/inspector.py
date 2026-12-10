@@ -19,10 +19,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydatabrowse import _qt as qtapp
-from pydatabrowse._qt import qt_modules
+from pydatabrowse import qtbridge as qtapp
 from pydatabrowse.bench.theme import PAPER
 from pydatabrowse.bench.workbench import CutRow, Workbench
+from pydatabrowse.qtbridge import qt_modules
 
 from .explorer import Explorer
 

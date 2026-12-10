@@ -24,10 +24,10 @@ from typing import Any, NamedTuple
 import numpy as np
 
 from pydatabrowse import errors as _errors
-from pydatabrowse._qt import qt_modules
 from pydatabrowse.bench.explorer import Item
 from pydatabrowse.bench.theme import PAPER
 from pydatabrowse.bench.workbench import Workbench
+from pydatabrowse.qtbridge import qt_modules
 
 __all__ = ["BRANCHES_WIDTH", "BRANCH_MIME", "DEPTH_ROLE", "FILTER_PLACEHOLDER", "HINT",
            "INDENT", "NARROW", "ROW_HEIGHT", "SHOWN_ROLE", "Branches", "Row",

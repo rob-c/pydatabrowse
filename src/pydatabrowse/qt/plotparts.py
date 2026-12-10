@@ -24,11 +24,11 @@ from typing import Any, NamedTuple
 
 import numpy as np
 
-from pydatabrowse._qt import qt_modules
 from pydatabrowse.bench import axes
 from pydatabrowse.bench.plotdata import Band, Bars, Cells, PlotData, Profile, Pulls
 from pydatabrowse.bench.theme import PAPER, kbird
 from pydatabrowse.bench.view3d import DEFAULT, View
+from pydatabrowse.qtbridge import qt_modules
 
 __all__ = ["ELLIPSIS", "ONE_D", "PALETTE_STOPS", "THUMB_MARK", "TURNED", "Box",
            "LabelPlace", "Look", "Pads", "RegionLabel", "Tools", "bin_sentence", "blend",

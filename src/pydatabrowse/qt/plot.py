@@ -27,9 +27,9 @@ from typing import Any, Literal, NamedTuple
 
 import numpy as np
 
-from pydatabrowse._qt import qt_modules
 from pydatabrowse.bench.plotdata import Band, PlotData, Shape, ShapeKind
 from pydatabrowse.bench.view3d import DEFAULT, View
+from pydatabrowse.qtbridge import qt_modules
 
 from . import plot1d, plot2d, plot3d, plotparts, plotshapes
 from .plotparts import (
