@@ -6,6 +6,7 @@ import pathlib
 from dataclasses import dataclass
 from typing import Any
 
+from pyfit.function import Function as _PYFIT_Function
 from pyformula import compile_formula as _pf_compile_formula
 from pyformula import evaluate_together as _pf_evaluate_together
 from pyformula.functions import FUNCTIONS as _PF_FUNCTIONS
@@ -90,7 +91,7 @@ _DEFAULTS: dict[str, Any] = {
     "FUNCTIONS": _PF_FUNCTIONS,
     "FormulaFunction": _PF_Function,
     "TMATH": (),
-    "FitFunction": _MissingType,
+    "FitFunction": _PYFIT_Function,
     "fit_shapes": None,
     "Graph": _MissingType,
     "Graph2D": _MissingType,

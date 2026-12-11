@@ -24,21 +24,29 @@ __all__ = [
     "single_shot",
     "standard_icon",
     "use_qt_backend",
+    "web_engine",
 ]
 
 OPEN: list[Any] = []
 _FILTER: list[type] = []
 _HOST_QT_MODULES: Any = None
 _HOST_QT_HELPER: Any = None
+_HOST_WEB_ENGINE: Any = None
+
+OFFSCREEN_FLAGS = "--no-sandbox --disable-gpu --disable-software-rasterizer"
 
 
-def use_qt_backend(qt_modules_fn: Any = None, qt_helper: Any = None) -> None:
+def use_qt_backend(
+    qt_modules_fn: Any = None, qt_helper: Any = None, web_engine_fn: Any = None
+) -> None:
     """Delegate Qt loading and window lifecycle helpers to a host package (e.g. ``xrdroot``)."""
-    global _HOST_QT_MODULES, _HOST_QT_HELPER
+    global _HOST_QT_MODULES, _HOST_QT_HELPER, _HOST_WEB_ENGINE
     if qt_modules_fn is not None:
         _HOST_QT_MODULES = qt_modules_fn
     if qt_helper is not None:
         _HOST_QT_HELPER = qt_helper
+    if web_engine_fn is not None:
+        _HOST_WEB_ENGINE = web_engine_fn
 
 
 def qt_modules() -> Any:
@@ -167,3 +175,16 @@ def event_filter(watched: Any, handler: Callable[[Any], bool]) -> Any:
     made = _FILTER[0](watched, held)
     watched.installEventFilter(made)
     return made
+
+
+def web_engine() -> Any:
+    """Return ``PySide6.QtWebEngineWidgets`` or ``None`` if unavailable."""
+    if _HOST_WEB_ENGINE is not None:
+        return _HOST_WEB_ENGINE()
+    if os.environ.get("QT_QPA_PLATFORM") == "offscreen":
+        os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", OFFSCREEN_FLAGS)
+    try:
+        from PySide6 import QtWebEngineWidgets
+    except ImportError:
+        return None
+    return QtWebEngineWidgets
