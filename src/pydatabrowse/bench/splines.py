@@ -41,8 +41,8 @@ from dataclasses import replace
 from typing import Any
 
 import numpy as np
-from pyinterp.spline import CUBIC, QUINTIC, Spline, design_matrix, fit_spline, knot_positions
 from pymaths import prob
+from pymaths.interp.spline import CUBIC, QUINTIC, Spline, design_matrix, fit_spline, knot_positions
 
 from . import fits as _fits
 from . import functions

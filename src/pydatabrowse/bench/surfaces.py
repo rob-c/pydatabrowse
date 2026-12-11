@@ -38,7 +38,7 @@ from typing import Any, Literal
 
 import numpy as np
 from pyhist.hist import Histogram
-from pyminuit2.cost import guesses
+from pyminuit.minuit2.cost import guesses
 
 from pydatabrowse.hooks import backend as _backend
 from pydatabrowse.session import MarkedShape
