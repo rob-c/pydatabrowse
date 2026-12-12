@@ -92,12 +92,12 @@ FUNCTIONS: tuple[Function, ...] = (
              "[p0]*ROOT::Math::breitwigner_pdf(x,[p2],[p1])"),
     Function("Exponential", "expo", "smooth", ("Constant", "Slope"),
              "exp([Constant]+[Slope]*x)"),
-    Function("Constant", "pol0", "smooth", ("p0",), "([p0])"),
+    Function("Constant", "pol0", "smooth", ("p0",), "[p0]"),
     Function("Line", "pol1", "smooth", ("p0", "p1"), "([p0]+[p1]*x)"),
     Function("Parabola", "pol2", "smooth", ("p0", "p1", "p2"),
              "([p0]+[p1]*x+[p2]*TMath::Sq(x))"),
     Function("Cubic", "pol3", "smooth", ("p0", "p1", "p2", "p3"),
-             "([p0]+[p1]*x+[p2]*TMath::Sq(x)+[p3]*TMath::Power(x,3))"),
+             "([p0]+[p1]*x+[p2]*TMath::Sq(x)+[p3]*pow(x,3))"),
 )  # fmt: skip
 
 #: The spline tile, which is a tile like the rest and is not in :data:`FUNCTIONS`: it is no
