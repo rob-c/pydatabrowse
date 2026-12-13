@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import errors as _errors
-from .bridge import page_class, wait_until
+from .bridge import page_class, shown_off_screen, wait_until
 from .scene import camera_data, scene_data
 from .script import PAGE, SCRIPT
 
@@ -180,19 +180,24 @@ class GLView:
         def _ready() -> bool:
             return bool(self._drawn) and self._done >= self._asked
 
-        if wait_until(_ready, timeout):
+        if self._heard(_ready, timeout):
             return True
         if not self._drawn:
             self.view.load(self._index)
-            return wait_until(_ready, timeout)
+            return self._heard(_ready, timeout)
         return False
+
+    def _heard(self, ready: Callable[[], bool], timeout: float) -> bool:
+        """Wait for what the page is to say, with the page able to say it in batch too."""
+        with shown_off_screen(self.widget):
+            return wait_until(ready, timeout)
 
     def evaluate(self, script: str, timeout: float = 30.0) -> Any:
         """What ``script`` comes to on the page, once everything asked is drawn."""
         self.settle(timeout)
         found: list[Any] = []
         self.page.runJavaScript(script, 0, found.append)
-        wait_until(lambda: bool(found), timeout)
+        self._heard(lambda: bool(found), timeout)
         return found[0] if found else None
 
     def summary(self) -> dict[str, Any]:
@@ -295,7 +300,7 @@ class GLView:
         self._picture_ready = False
         self.settle()
         self.page.runJavaScript(f"xrd.snapshot({int(width)}, {int(height)}, {json.dumps(kind)})")
-        if not wait_until(lambda: self._picture_ready, 60.0):
+        if not self._heard(lambda: self._picture_ready, 60.0):
             return False
         url = self.evaluate("xrd.picture")
         return _written_picture(target, str(url or ""), kind)

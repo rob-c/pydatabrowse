@@ -13,10 +13,11 @@ from __future__ import annotations
 import json
 import time
 import weakref
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import Any
 
-__all__ = ["PREFIX", "page_class", "wait_until", "parsed"]
+__all__ = ["PREFIX", "page_class", "parsed", "shown_off_screen", "wait_until"]
 
 #: What starts each line the page writes for Python, before the JSON of the event.
 PREFIX = "xrd:"
@@ -70,3 +71,27 @@ def wait_until(ready: Callable[[], bool], timeout: float = 30.0) -> bool:
         process_events()
         time.sleep(0.005)
     return True
+
+
+@contextmanager
+def shown_off_screen(widget: Any) -> Iterator[None]:
+    """Let the page ``widget`` holds load and draw, though no window shows it.
+
+    A browser may put off what a hidden page asks for - its scripts among it - until the page
+    is shown, which in batch is never. So the window is shown for as long as this lasts with
+    Qt's word that it stays off the screen, and left as it was found.
+    """
+    from PySide6.QtCore import Qt
+
+    window = widget.window()
+    if window.isVisible():
+        yield
+        return
+    unseen = Qt.WidgetAttribute.WA_DontShowOnScreen
+    window.setAttribute(unseen, True)
+    window.show()
+    try:
+        yield
+    finally:
+        window.hide()
+        window.setAttribute(unseen, False)
